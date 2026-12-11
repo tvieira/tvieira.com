@@ -1,0 +1,48 @@
+{% if jekyll.environment == "production" %}
+<script>
+  (function () {
+    var webSdkScript = document.createElement("script");
+    webSdkScript.src =
+      "https://unpkg.com/@grafana/faro-web-sdk@{{ site.faro.sdk_version }}/dist/bundle/faro-web-sdk.iife.js";
+    webSdkScript.integrity = "{{ site.faro.sdk_integrity }}";
+    webSdkScript.crossOrigin = "anonymous";
+
+    // Drop exceptions whose stack frames come from browser extensions.
+    var extensionFrame = /^(chrome|moz|safari(-web)?)-extension:/;
+    function isFromExtension(item) {
+      if (item.type !== "exception") return false;
+      var stack = item.payload && item.payload.stacktrace;
+      var frames = (stack && stack.frames) || [];
+      return frames.some(function (frame) {
+        return extensionFrame.test(frame.filename || "");
+      });
+    }
+
+    webSdkScript.onload = function () {
+      var faro = window.GrafanaFaroWebSdk.initializeFaro({
+        url: "{{ site.faro.url }}",
+        app: {
+          name: "{{ site.faro.app_name }}",
+          version: "{{ site.time | date: '%Y.%m.%d-%H%M' }}",
+          environment: "{{ jekyll.environment }}",
+        },
+        sessionTracking: {
+          persistent: true,
+        },
+        ignoreUrls: [
+          /google-analytics\.com/,
+          /analytics\.google\.com/,
+          /faro-collector.*\.grafana\.net/,
+        ],
+        beforeSend: function (item) {
+          return isFromExtension(item) ? null : item;
+        },
+      });
+
+      faro.api.setView({ name: "{{ page.layout | default: 'page' }}" });
+    };
+
+    document.head.appendChild(webSdkScript);
+  })();
+</script>
+{% endif %}
