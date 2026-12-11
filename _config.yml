@@ -6,7 +6,7 @@ webrick:
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maxcdn.bootstrapcdn.com  https://cdn.jsdelivr.net;
       font-src 'self' https://fonts.gstatic.com https://maxcdn.bootstrapcdn.com  https://cdn.jsdelivr.net;
       img-src 'self' https://syndication.twitter.com https://platform.twitter.com https://www.google-analytics.com;
-      connect-src 'self' ws://127.0.0.1:35729 https://faro-collector-prod-sa-east-1.grafana.net https://www.google-analytics.com https://analytics.google.com https://www.google.com;
+      connect-src 'self' ws://127.0.0.1:35729 https://unpkg.com/@grafana/ https://faro-collector-prod-sa-east-1.grafana.net https://www.google-analytics.com https://analytics.google.com https://www.google.com;
       frame-src https://platform.twitter.com;
 
 plugins:
