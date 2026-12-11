@@ -1,10 +1,11 @@
-{% if jekyll.environment == "production" %}
+{% assign faro = site.data.faro %}
+{% if jekyll.environment == "production" and faro.url %}
 <script>
   (function () {
     var webSdkScript = document.createElement("script");
     webSdkScript.src =
-      "https://unpkg.com/@grafana/faro-web-sdk@{{ site.faro.sdk_version }}/dist/bundle/faro-web-sdk.iife.js";
-    webSdkScript.integrity = "{{ site.faro.sdk_integrity }}";
+      "https://unpkg.com/@grafana/faro-web-sdk@{{ faro.sdk_version }}/dist/bundle/faro-web-sdk.iife.js";
+    webSdkScript.integrity = "{{ faro.sdk_integrity }}";
     webSdkScript.crossOrigin = "anonymous";
 
     // Drop exceptions whose stack frames come from browser extensions.
@@ -20,9 +21,9 @@
 
     webSdkScript.onload = function () {
       var faro = window.GrafanaFaroWebSdk.initializeFaro({
-        url: "{{ site.faro.url }}",
+        url: "{{ faro.url }}",
         app: {
-          name: "{{ site.faro.app_name }}",
+          name: "{{ faro.app_name }}",
           version: "{{ site.time | date: '%Y.%m.%d-%H%M' }}",
           environment: "{{ jekyll.environment }}",
         },

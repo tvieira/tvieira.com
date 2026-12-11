@@ -26,13 +26,6 @@ baseurl: ""
 image: https://pbs.twimg.com/profile_images/1734754783/personal_mkt.png
 paginate: 10
 
-# Grafana Frontend Observability (Faro) — app "tvieira-com" na stack tiago.grafana.net
-faro:
-  url: "https://faro-collector-prod-sa-east-1.grafana.net/collect/cdd43f9f84b8e4c32acbad8bfe44caa1"
-  app_name: "tvieira-com"
-  sdk_version: "2.16.0"
-  sdk_integrity: "sha384-y8vfAPTjhqhgMNl9LU48ZSrBce8RRUKTU43nTOdPdGyUQEd/jDXweJ3lFqSaK3Qn"
-
 highlighter: rouge
 
 kramdown:
